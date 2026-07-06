@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gull | AI Content Creator & Chatbot Builder — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#0a0a1a;
+  --purple:#6C2BD9;
+  --blue:#2B6BFF;
+  --pink:#FF3CAC;
+  --teal:#2ABFBF;
+  --gold:#F5C842;
+  --white:#FFFFFF;
+  --grey:#8892A4;
+  --surface:#13132a;
+  --card:#1a1a35;
+}
+body{background:var(--navy);color:var(--white);font-family:'Inter',sans-serif;overflow-x:hidden;}
+
+/* ── HEADER ── */
+header{
+  background:linear-gradient(135deg,#0a0a1a 0%,#1a0a2e 50%,#0a1a2e 100%);
+  border-bottom:1px solid rgba(108,43,217,0.3);
+  padding:1rem 2rem;
+  display:flex;justify-content:space-between;align-items:center;
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(20px);
+}
+.logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;
+  background:linear-gradient(90deg,var(--teal),var(--purple),var(--pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.handle{font-size:.8rem;color:var(--teal);letter-spacing:.1em;}
+nav{display:flex;gap:.5rem;flex-wrap:wrap;}
+nav button{background:transparent;border:1px solid rgba(255,255,255,0.1);
+  color:var(--grey);padding:.4rem .9rem;border-radius:20px;
+  font-size:.75rem;font-family:'Inter',sans-serif;cursor:pointer;transition:all .2s;}
+nav button:hover,nav button.active{background:var(--purple);border-color:var(--purple);color:#fff;}
+
+/* ── PANELS ── */
+.panel{display:none;animation:fadeIn .3s ease;}
+.panel.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HERO ── */
+.hero{
+  min-height:90vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:4rem 2rem;
+  background:radial-gradient(ellipse at 20% 50%,rgba(108,43,217,.15) 0%,transparent 60%),
+             radial-gradient(ellipse at 80% 20%,rgba(255,60,172,.1) 0%,transparent 60%),
+             radial-gradient(ellipse at 60% 80%,rgba(42,191,191,.08) 0%,transparent 50%);
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236C2BD9' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-eyebrow{
+  font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:1.5rem;
+  display:inline-flex;align-items:center;gap:.5rem;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';height:1px;width:30px;background:var(--teal);}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,5rem);
+  font-weight:900;line-height:1.05;margin-bottom:1.5rem;}
+h1 span{
+  background:linear-gradient(135deg,var(--purple),var(--pink),var(--teal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{font-size:1.1rem;color:var(--grey);max-width:560px;margin:0 auto 2.5rem;line-height:1.7;}
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-primary{
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  color:#fff;border:none;padding:.8rem 2rem;border-radius:30px;
+  font-family:'Inter',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 0 30px rgba(108,43,217,.4);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(108,43,217,.6);}
+.btn-secondary{
+  background:transparent;color:var(--teal);
+  border:1px solid var(--teal);padding:.8rem 2rem;border-radius:30px;
+  font-family:'Inter',sans-serif;font-size:.9rem;font-weight:500;cursor:pointer;
+  transition:all .2s;
+}
+.btn-secondary:hover{background:rgba(42,191,191,.1);}
+.hero-stats{
+  display:flex;gap:3rem;justify-content:center;margin-top:4rem;
+  border-top:1px solid rgba(255,255,255,.06);padding-top:2rem;flex-wrap:wrap;
+}
+.stat-n{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;
+  background:linear-gradient(135deg,var(--teal),var(--blue));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.stat-l{font-size:.75rem;color:var(--grey);text-transform:uppercase;letter-spacing:.1em;margin-top:.2rem;}
+
+/* ── SECTION LAYOUT ── */
+.section{padding:5rem 2rem;max-width:1200px;margin:0 auto;}
+.section-eyebrow{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--purple);margin-bottom:.75rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.8rem);
+  font-weight:700;margin-bottom:1rem;line-height:1.2;}
+.section-sub{color:var(--grey);font-size:1rem;line-height:1.7;max-width:600px;margin-bottom:3rem;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(108,43,217,.3),transparent);margin:0 0 3rem;}
+
+/* ── SERVICES ── */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;}
+.service-card{
+  background:var(--card);border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;padding:2rem;position:relative;overflow:hidden;
+  transition:transform .2s,border-color .2s;
+}
+.service-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--gradient);
+}
+.service-card:hover{transform:translateY(-4px);border-color:rgba(108,43,217,.4);}
+.service-card.c1::before{background:linear-gradient(90deg,var(--purple),var(--pink));}
+.service-card.c2::before{background:linear-gradient(90deg,var(--blue),var(--teal));}
+.service-card.c3::before{background:linear-gradient(90deg,var(--gold),var(--pink));}
+.service-icon{font-size:2rem;margin-bottom:1rem;}
+.service-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;margin-bottom:.5rem;}
+.service-price{font-size:1.8rem;font-weight:700;margin-bottom:1rem;}
+.service-card.c1 .service-price{color:var(--pink);}
+.service-card.c2 .service-price{color:var(--teal);}
+.service-card.c3 .service-price{color:var(--gold);}
+.service-desc{color:var(--grey);font-size:.9rem;line-height:1.7;margin-bottom:1.5rem;}
+.service-features{list-style:none;}
+.service-features li{color:rgba(255,255,255,.7);font-size:.85rem;padding:.3rem 0;
+  display:flex;align-items:center;gap:.5rem;}
+.service-features li::before{content:'✦';color:var(--teal);font-size:.7rem;flex-shrink:0;}
+.service-badge{
+  display:inline-block;font-size:.7rem;padding:.25rem .75rem;border-radius:20px;
+  background:rgba(108,43,217,.2);border:1px solid rgba(108,43,217,.4);
+  color:var(--purple);margin-bottom:1rem;font-weight:600;letter-spacing:.05em;
+}
+
+/* ── CAROUSEL ── */
+.carousel-section{background:var(--surface);padding:5rem 0;}
+.carousel-inner{max-width:1200px;margin:0 auto;padding:0 2rem;}
+.carousel-track{display:flex;gap:1.5rem;overflow-x:auto;padding:1rem .5rem 2rem;
+  scrollbar-width:thin;scrollbar-color:var(--purple) var(--card);}
+.carousel-track::-webkit-scrollbar{height:4px;}
+.carousel-track::-webkit-scrollbar-track{background:var(--card);border-radius:2px;}
+.carousel-track::-webkit-scrollbar-thumb{background:var(--purple);border-radius:2px;}
+.post-card{
+  min-width:280px;max-width:280px;background:var(--card);
+  border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden;
+  transition:transform .2s;flex-shrink:0;
+}
+.post-card:hover{transform:translateY(-4px);}
+.post-img{width:100%;aspect-ratio:1;background:linear-gradient(135deg,var(--purple),var(--navy));
+  display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.post-img img{width:100%;height:100%;object-fit:cover;}
+.post-img-placeholder{text-align:center;padding:1rem;}
+.post-img-placeholder .slide-num{
+  font-size:3rem;font-weight:900;font-family:'Playfair Display',serif;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.post-img-placeholder p{font-size:.75rem;color:var(--grey);margin-top:.5rem;}
+.post-meta{padding:1.25rem;}
+.post-tag{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--teal);margin-bottom:.5rem;font-weight:600;}
+.post-title{font-size:.9rem;font-weight:600;margin-bottom:.5rem;line-height:1.4;}
+.post-caption{font-size:.8rem;color:var(--grey);line-height:1.6;margin-bottom:1rem;}
+.post-link{
+  display:inline-block;font-size:.75rem;color:var(--purple);
+  text-decoration:none;border:1px solid rgba(108,43,217,.3);
+  padding:.3rem .8rem;border-radius:20px;transition:all .2s;
+}
+.post-link:hover{background:rgba(108,43,217,.1);}
+.carousel-labels{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.slide-label{
+  font-size:.75rem;padding:.3rem .9rem;border-radius:20px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.1);color:var(--grey);transition:all .2s;
+}
+.slide-label:hover{border-color:var(--purple);color:var(--white);}
+
+/* ── CHATBOT DEMO ── */
+.demo-section{padding:5rem 2rem;max-width:1200px;margin:0 auto;}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+@media(max-width:768px){.demo-grid{grid-template-columns:1fr;}}
+.chat-window{
+  background:var(--card);border:1px solid rgba(255,255,255,.08);
+  border-radius:20px;overflow:hidden;
+  box-shadow:0 0 60px rgba(42,191,191,.1);
+}
+.chat-header{
+  background:linear-gradient(135deg,rgba(42,191,191,.15),rgba(43,107,255,.1));
+  padding:1rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.06);
+  display:flex;align-items:center;gap:.75rem;
+}
+.chat-avatar{width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal),var(--blue));
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;}
+.chat-name{font-size:.85rem;font-weight:600;}
+.chat-status{font-size:.7rem;color:var(--teal);}
+.chat-body{padding:1.5rem;display:flex;flex-direction:column;gap:1rem;min-height:320px;}
+.msg{max-width:80%;padding:.75rem 1rem;border-radius:12px;font-size:.8rem;line-height:1.5;}
+.msg.bot{background:rgba(42,191,191,.1);border:1px solid rgba(42,191,191,.2);align-self:flex-start;}
+.msg.user{background:linear-gradient(135deg,var(--purple),var(--blue));align-self:flex-end;color:#fff;}
+.typing{display:flex;gap:.3rem;align-items:center;padding:.75rem 1rem;
+  background:rgba(42,191,191,.05);border-radius:12px;width:fit-content;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--teal);
+  animation:bounce .8s infinite;}
+.dot:nth-child(2){animation-delay:.15s;}
+.dot:nth-child(3){animation-delay:.3s;}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.chat-input{border-top:1px solid rgba(255,255,255,.06);padding:1rem 1.5rem;
+  display:flex;gap:.75rem;align-items:center;}
+.chat-input input{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;padding:.5rem 1rem;color:#fff;font-size:.8rem;font-family:'Inter',sans-serif;outline:none;}
+.send-btn{background:linear-gradient(135deg,var(--teal),var(--blue));
+  border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:.8rem;}
+.demo-info{}
+.demo-features{display:flex;flex-direction:column;gap:1rem;margin:2rem 0;}
+.demo-feature{display:flex;gap:1rem;align-items:flex-start;}
+.demo-feat-icon{width:40px;height:40px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.demo-feat-icon.c1{background:rgba(42,191,191,.15);}
+.demo-feat-icon.c2{background:rgba(108,43,217,.15);}
+.demo-feat-icon.c3{background:rgba(255,60,172,.15);}
+.demo-feat-icon.c4{background:rgba(43,107,255,.15);}
+.demo-feat-title{font-size:.9rem;font-weight:600;margin-bottom:.2rem;}
+.demo-feat-desc{font-size:.8rem;color:var(--grey);line-height:1.5;}
+
+/* ── CONTENT PACK SAMPLE ── */
+.content-pack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.caption-card{
+  background:var(--card);border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;padding:1.75rem;position:relative;overflow:hidden;
+}
+.caption-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+}
+.caption-card.edu::after{background:linear-gradient(90deg,var(--blue),var(--teal));}
+.caption-card.promo::after{background:linear-gradient(90deg,var(--pink),var(--purple));}
+.caption-card.engage::after{background:linear-gradient(90deg,var(--teal),var(--blue));}
+.caption-card.story::after{background:linear-gradient(90deg,var(--gold),var(--pink));}
+.caption-card.motiv::after{background:linear-gradient(90deg,var(--purple),var(--pink));}
+.caption-day{font-size:.65rem;text-transform:uppercase;letter-spacing:.15em;
+  font-weight:700;margin-bottom:.5rem;}
+.caption-card.edu .caption-day{color:var(--teal);}
+.caption-card.promo .caption-day{color:var(--pink);}
+.caption-card.engage .caption-day{color:var(--blue);}
+.caption-card.story .caption-day{color:var(--gold);}
+.caption-card.motiv .caption-day{color:var(--purple);}
+.caption-type{font-size:.75rem;font-weight:600;margin-bottom:1rem;color:rgba(255,255,255,.5);}
+.caption-text{font-size:.875rem;color:rgba(255,255,255,.85);line-height:1.75;margin-bottom:1rem;}
+.caption-hashtags{font-size:.75rem;color:var(--teal);line-height:1.6;opacity:.7;}
+.pack-label{
+  display:inline-block;font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;
+  padding:.25rem .75rem;border-radius:20px;
+  background:rgba(42,191,191,.1);border:1px solid rgba(42,191,191,.2);
+  color:var(--teal);margin-bottom:2rem;font-weight:600;
+}
+
+/* ── VIDEO REEL IDEA ── */
+.reel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;}
+.reel-card{
+  background:var(--card);border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;overflow:hidden;transition:transform .2s;
+}
+.reel-card:hover{transform:translateY(-4px);}
+.reel-thumb{
+  aspect-ratio:9/16;max-height:200px;
+  background:linear-gradient(135deg,var(--navy),var(--purple));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;
+}
+.reel-play{width:48px;height:48px;border-radius:50%;
+  background:rgba(255,255,255,.15);backdrop-filter:blur(8px);
+  border:2px solid rgba(255,255,255,.3);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:.75rem;}
+.reel-duration{font-size:.7rem;color:rgba(255,255,255,.5);letter-spacing:.05em;}
+.reel-meta{padding:1rem;}
+.reel-type{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--pink);font-weight:700;margin-bottom:.4rem;}
+.reel-title{font-size:.85rem;font-weight:600;line-height:1.4;margin-bottom:.4rem;}
+.reel-desc{font-size:.75rem;color:var(--grey);line-height:1.5;}
+
+/* ── CTA SECTION ── */
+.cta-section{
+  text-align:center;padding:6rem 2rem;
+  background:radial-gradient(ellipse at 50% 0%,rgba(108,43,217,.2) 0%,transparent 70%);
+  border-top:1px solid rgba(108,43,217,.15);
+}
+.cta-section h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.5rem);
+  font-weight:900;margin-bottom:1rem;line-height:1.15;}
+.cta-section p{color:var(--grey);font-size:1rem;max-width:500px;margin:0 auto 2rem;line-height:1.7;}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.dm-keywords{display:flex;gap:1rem;justify-content:center;margin-top:2rem;flex-wrap:wrap;}
+.dm-kw{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  border-radius:30px;padding:.5rem 1.25rem;
+  font-size:.8rem;color:var(--white);
+}
+.dm-kw span{color:var(--teal);font-weight:700;}
+footer{text-align:center;padding:2rem;border-top:1px solid rgba(255,255,255,.05);
+  color:var(--grey);font-size:.8rem;}
+footer a{color:var(--teal);text-decoration:none;}
+
+@media(max-width:768px){
+  header{padding:.75rem 1rem;flex-wrap:wrap;}
+  nav{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:.5rem;width:100%;margin-top:.75rem;padding-bottom:.4rem;}
+  nav button{flex:0 0 auto;white-space:nowrap;}
+  .hero{padding:3rem 1rem;}
+  .section{padding:3rem 1rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div>
+    <div class="logo">GULL</div>
+    <div class="handle">@gullpayroz · AI Content Creator & Chatbot Builder</div>
+  </div>
+  <nav>
+    <button class="active" onclick="showPanel('home',this)">Home</button>
+    <button onclick="showPanel('services',this)">Services</button>
+    <button onclick="showPanel('carousel',this)">Portfolio</button>
+    <button onclick="showPanel('chatbot',this)">Chatbot Demo</button>
+    <button onclick="showPanel('samples',this)">Content Samples</button>
+    <button onclick="showPanel('reels',this)">Reel Ideas</button>
+  </nav>
+</header>
+
+<!-- HOME PANEL -->
+<div id="home" class="panel active">
+<div class="hero">
+  <div style="position:relative;z-index:1;">
+    <div class="hero-eyebrow">AI Content Creator & Digital Strategist</div>
+    <h1>I help businesses grow<br><span>with AI-powered content</span></h1>
+    <p class="hero-sub">Content packs, AI chatbots, and presentation design — built fast, priced for small businesses, delivered professionally.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="showPanel('services',document.querySelector('nav button:nth-child(2)'))">View My Services</button>
+      <button class="btn-secondary" onclick="showPanel('chatbot',document.querySelector('nav button:nth-child(4)'))">Try Chatbot Demo</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">$15</div><div class="stat-l">Starting price</div></div>
+      <div><div class="stat-n">48h</div><div class="stat-l">Avg. delivery</div></div>
+      <div><div class="stat-n">3</div><div class="stat-l">Core services</div></div>
+      <div><div class="stat-n">✦</div><div class="stat-l">Revisions included</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- SERVICES PANEL -->
+<div id="services" class="panel">
+<div class="section">
+  <div class="section-eyebrow">What I offer</div>
+  <h2 class="section-title">AI-powered services for<br>small businesses</h2>
+  <p class="section-sub">Every service is built using the latest AI tools — ChatGPT, Claude, Canva, Chatbase — combined with real creative strategy and clear communication.</p>
+  <div class="divider"></div>
+  <div class="services-grid">
+    <div class="service-card c1">
+      <div class="service-badge">Most Popular</div>
+      <div class="service-icon">✍️</div>
+      <div class="service-name">AI Content Pack</div>
+      <div class="service-price">from $15</div>
+      <p class="service-desc">A complete month of social media content — captions that sound human, graphics that look professional, delivered in 48 hours.</p>
+      <ul class="service-features">
+        <li>30 custom captions for your niche</li>
+        <li>10–15 editable Canva graphics</li>
+        <li>Hashtag sets for every post</li>
+        <li>Educational, promotional & storytelling mix</li>
+        <li>Google Doc + Canva folder delivery</li>
+      </ul>
+    </div>
+    <div class="service-card c2">
+      <div class="service-badge">High Demand</div>
+      <div class="service-icon">🤖</div>
+      <div class="service-name">AI Chatbot Setup</div>
+      <div class="service-price">from $45</div>
+      <p class="service-desc">A custom FAQ chatbot trained on YOUR business — answers customers 24/7, captures leads, and embeds on your website or Facebook page.</p>
+      <ul class="service-features">
+        <li>Built on Chatbase — no code needed</li>
+        <li>Trained on your FAQs & products</li>
+        <li>Custom brand tone & personality</li>
+        <li>Website embed + Facebook integration</li>
+        <li>Video walkthrough included</li>
+      </ul>
+    </div>
+    <div class="service-card c3">
+      <div class="service-badge">Premium</div>
+      <div class="service-icon">📊</div>
+      <div class="service-name">Presentation Design</div>
+      <div class="service-price">from $25</div>
+      <p class="service-desc">A polished, on-brand 10-slide Canva deck — pitch decks, business proposals, or client presentations. Editable and ready to present.</p>
+      <ul class="service-features">
+        <li>10 fully designed slides</li>
+        <li>AI-assisted content + structure</li>
+        <li>Your brand colors & fonts</li>
+        <li>Editable Canva template link</li>
+        <li>3–5 day delivery</li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:3rem;">
+    <p style="color:var(--grey);margin-bottom:1.5rem;font-size:.9rem;">Ready to get started? Find me on Fiverr or send a DM.</p>
+    <div class="hero-ctas">
+      <a href="https://beacons.ai/gullpayroz" target="_blank"><button class="btn-primary">Order on Fiverr →</button></a>
+      <button class="btn-secondary" onclick="showPanel('samples',document.querySelector('nav button:nth-child(5)'))">See Content Samples</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CAROUSEL / PORTFOLIO PANEL -->
+<div id="carousel" class="panel">
+<div class="carousel-section" style="padding-top:3rem;">
+  <div class="carousel-inner">
+    <div class="section-eyebrow">Instagram Carousel</div>
+    <h2 class="section-title" style="margin-bottom:.75rem;">My 5-slide content showcase</h2>
+    <p class="section-sub" style="margin-bottom:1.5rem;">This is an example of the carousel posts I create for clients and for my own brand. Each slide is designed with dark navy backgrounds, vibrant gradients, and bold typography.</p>
+    <div class="carousel-labels">
+      <span class="slide-label">Slide 1 — Hook</span>
+      <span class="slide-label">Slide 2 — Value</span>
+      <span class="slide-label">Slide 3a — Sample</span>
+      <span class="slide-label">Slide 3b — Sample</span>
+      <span class="slide-label">Slide 4 — Chatbot</span>
+      <span class="slide-label">Slide 5 — CTA</span>
+    </div>
+    <div class="carousel-track">
+      <div class="post-card">
+        <div class="post-img" style="background:linear-gradient(135deg,#1a0a2e,#6C2BD9,#FF3CAC);">
+          <div class="post-img-placeholder">
+            <div class="slide-num">01</div>
+            <p>Hook Slide</p>
+          </div>
+        </div>
+        <div class="post-meta">
+          <div class="post-tag">Slide 1 · Hook</div>
+          <div class="post-title">"Still writing captions manually in 2025?"</div>
+          <div class="post-caption">Scroll-stopping opening that grabs attention and drives swipe-through rate.</div>
+          <a href="https://www.canva.com/d/R9YGPyYAfqYt19u" target="_blank" class="post-link">Edit in Canva →</a>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-img" style="background:linear-gradient(135deg,#0a1a2e,#2B6BFF,#2ABFBF);">
+          <div class="post-img-placeholder">
+            <div class="slide-num">02</div>
+            <p>Value Reveal</p>
+          </div>
+        </div>
+        <div class="post-meta">
+          <div class="post-tag">Slide 2 · Value · Fixed ✓</div>
+          <div class="post-title">"Here's what I do in 48 hours"</div>
+          <div class="post-caption">Lists the deliverables. White text on dark — contrast issue fixed directly in Canva.</div>
+          <a href="https://www.canva.com/d/c8K4jRBr-gQ2A_-" target="_blank" class="post-link">Edit in Canva →</a>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-img" style="background:linear-gradient(135deg,#1a0a2e,#FF3CAC,#6C2BD9);">
+          <div class="post-img-placeholder">
+            <div class="slide-num">3a</div>
+            <p>Sample A</p>
+          </div>
+        </div>
+        <div class="post-meta">
+          <div class="post-tag">Slide 3a · Sample Showcase</div>
+          <div class="post-title">Real content pack example — Version A</div>
+          <div class="post-caption">Shows a live sample caption card from a client content pack.</div>
+          <a href="https://www.canva.com/d/DkLUOgOrXbwqye0" target="_blank" class="post-link">Edit in Canva →</a>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-img" style="background:linear-gradient(135deg,#0a1a1a,#2ABFBF,#2B6BFF);">
+          <div class="post-img-placeholder">
+            <div class="slide-num">3b</div>
+            <p>Sample B</p>
+          </div>
+        </div>
+        <div class="post-meta">
+          <div class="post-tag">Slide 3b · Sample Showcase</div>
+          <div class="post-title">Real content pack example — Version B</div>
+          <div class="post-caption">Second sample variation — use both as a two-post mini series or combine into one carousel.</div>
+          <a href="https://www.canva.com/d/I3Hzg7juRw1nMlU" target="_blank" class="post-link">Edit in Canva →</a>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-img" style="background:linear-gradient(135deg,#0a0a1a,#2B6BFF,#2ABFBF);">
+          <div class="post-img-placeholder">
+            <div class="slide-num">04</div>
+            <p>Chatbot Demo</p>
+          </div>
+        </div>
+        <div class="post-meta">
+          <div class="post-tag">Slide 4 · Chatbot Showcase</div>
+          <div class="post-title">"I also build AI chatbots that answer 24/7"</div>
+          <div class="post-caption">Chat interface mockup showing real bot interaction. Drives BOT DMs.</div>
+          <a href="https://www.canva.com/d/tChbf6VN1fi3G56" target="_blank" class="post-link">Edit in Canva →</a>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-img" style="background:linear-gradient(135deg,#6C2BD9,#FF3CAC,#2ABFBF);">
+          <div class="post-img-placeholder">
+            <div class="slide-num">05</div>
+            <p>CTA Close</p>
+          </div>
+        </div>
+        <div class="post-meta">
+          <div class="post-tag">Slide 5 · Call to Action</div>
+          <div class="post-title">"Ready to grow your business with AI?"</div>
+          <div class="post-caption">Full-gradient CTA slide. DM PACK or BOT triggers. Drives action.</div>
+          <a href="https://www.canva.com/d/iujgZDVwvQKFfAU" target="_blank" class="post-link">Edit in Canva →</a>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem;padding:.75rem 1.25rem;background:rgba(108,43,217,.1);border-radius:10px;border:1px solid rgba(108,43,217,.2);">
+      <p style="font-size:.8rem;color:rgba(255,255,255,.6);line-height:1.6;"><strong style="color:var(--purple);">How to use this carousel:</strong> Download all slides from Canva as JPG 1080×1350px → Post as a single Instagram carousel in order 1→5. Caption: use the Day 1 caption from the Samples tab. Pin it to your profile. Schedule it on Meta Business Suite.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CHATBOT DEMO PANEL -->
+<div id="chatbot" class="panel">
+<div class="demo-section">
+  <div class="section-eyebrow">Live demonstration</div>
+  <h2 class="section-title" style="margin-bottom:.5rem;">AI chatbot — how it works</h2>
+  <p class="section-sub">This is exactly what I build for your clients. A branded, trained chatbot that answers customer questions 24/7 — no coding, no monthly maintenance fees.</p>
+  <div class="divider"></div>
+  <div class="demo-grid">
+    <div>
+      <div class="chat-window">
+        <div class="chat-header">
+          <div class="chat-avatar">🍝</div>
+          <div>
+            <div class="chat-name">Bella's Bistro Assistant</div>
+            <div class="chat-status">● Online — powered by AI</div>
+          </div>
+        </div>
+        <div class="chat-body">
+          <div class="msg bot">Hi! Welcome to Bella's Bistro 🍝 I'm here to help with reservations, menu questions, hours, and more. What can I help you with today?</div>
+          <div class="msg user">What are your opening hours?</div>
+          <div class="msg bot">We're open Monday–Saturday 12pm–11pm and Sunday 1pm–10pm. 🕐 Would you like to make a reservation?</div>
+          <div class="msg user">Do you have vegetarian options?</div>
+          <div class="msg bot">Absolutely! ✅ All our pasta dishes are available in vegetarian versions. We also have salads and vegetarian pizza options. Any allergies we should know about?</div>
+          <div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+        </div>
+        <div class="chat-input">
+          <input type="text" placeholder="Ask the bot anything...">
+          <button class="send-btn">→</button>
+        </div>
+      </div>
+      <p style="font-size:.75rem;color:var(--grey);text-align:center;margin-top:1rem;">This is a simulated demo — click below to chat with the real, live bot.</p>
+      <div style="text-align:center;margin-top:1rem;">
+        <button class="btn-primary" onclick="window.open('https://www.chatbase.co/twh0hHRF3iPOrp_51Mjwl/help','_blank')">Try Live Chatbot Demo →</button>
+      </div>
+    </div>
+    <div class="demo-info">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:1rem;">One setup.<br>24/7 customer service.</h3>
+      <p style="color:var(--grey);font-size:.9rem;line-height:1.7;margin-bottom:1.5rem;">I train the bot on your business info — products, FAQs, hours, location, pricing — and embed it on your website or Facebook page. It answers instantly, never sleeps, and captures leads.</p>
+      <div class="demo-features">
+        <div class="demo-feature">
+          <div class="demo-feat-icon c1">🎯</div>
+          <div><div class="demo-feat-title">Trained on YOUR business</div><div class="demo-feat-desc">Not a generic bot — fully customised with your FAQs, products, and brand tone.</div></div>
+        </div>
+        <div class="demo-feature">
+          <div class="demo-feat-icon c2">📍</div>
+          <div><div class="demo-feat-title">Website + Facebook integration</div><div class="demo-feat-desc">Embed code for websites. Agent page link for Facebook and Instagram DMs.</div></div>
+        </div>
+        <div class="demo-feature">
+          <div class="demo-feat-icon c3">📧</div>
+          <div><div class="demo-feat-title">Lead capture built in</div><div class="demo-feat-desc">Premium tier includes email + name capture — grows your contact list automatically.</div></div>
+        </div>
+        <div class="demo-feature">
+          <div class="demo-feat-icon c4">🎓</div>
+          <div><div class="demo-feat-title">You get a walkthrough video</div><div class="demo-feat-desc">Full handover — I show you how to manage and update the bot yourself after delivery.</div></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="window.open('https://beacons.ai/gullpayroz','_blank')">Order on Fiverr — from $45</button>
+        <button class="btn-secondary">DM "BOT" on Instagram</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CONTENT SAMPLES PANEL -->
+<div id="samples" class="panel">
+<div class="section">
+  <div class="section-eyebrow">Sample deliverable</div>
+  <h2 class="section-title" style="margin-bottom:.5rem;">7-day content pack — Zara Threads</h2>
+  <p class="section-sub">This is what a client receives when they order an AI Content Pack. 7 days shown here — full orders include 30 days. Every caption is written for a specific niche, tone, and goal.</p>
+  <span class="pack-label">Sample · Pakistani Fashion Brand · 7 of 30 days shown</span>
+  <div class="content-pack-grid">
+    <div class="caption-card edu">
+      <div class="caption-day">Day 1</div>
+      <div class="caption-type">📚 Educational</div>
+      <div class="caption-text">Wondering how to style an abaya for a formal event? The trick is in the accessories. A structured clutch, statement earrings, and block heels instantly elevate any look from casual to occasion-ready. Save this for your next event! 👗</div>
+      <div class="caption-hashtags">#PakistaniFashion #AbayaStyling #ModestFashion</div>
+    </div>
+    <div class="caption-card promo">
+      <div class="caption-day">Day 2</div>
+      <div class="caption-type">🛍️ Promotional</div>
+      <div class="caption-text">New arrival alert 🚨 Our Eid collection just dropped — hand-embroidered kurtas, lawn Co-ords, and statement dupattas. Limited pieces. First come, first served. Shop now via link in bio.</div>
+      <div class="caption-hashtags">#EidCollection #PakistaniClothing #ZaraThreads</div>
+    </div>
+    <div class="caption-card engage">
+      <div class="caption-day">Day 3</div>
+      <div class="caption-type">💬 Engagement</div>
+      <div class="caption-text">Quick question for our community 👇 Which do you prefer for Eid this year — classic whites and creams, OR bold jewel tones? Tell us below — we're restocking based on YOUR votes!</div>
+      <div class="caption-hashtags">#EidFashion #ModestWear #StylePoll</div>
+    </div>
+    <div class="caption-card story">
+      <div class="caption-day">Day 4</div>
+      <div class="caption-type">📖 Storytelling</div>
+      <div class="caption-text">We started Zara Threads in a small room with one sewing machine and a dream to make Pakistani women feel beautiful without breaking the bank. Three years later — here we are. Thank you for every order, every share, every kind message. You built this with us. 🌿</div>
+      <div class="caption-hashtags">#BrandStory #SmallBusinessPakistan</div>
+    </div>
+    <div class="caption-card edu">
+      <div class="caption-day">Day 5</div>
+      <div class="caption-type">📚 Educational</div>
+      <div class="caption-text">Did you know? Lawn fabric is best washed in cold water on a gentle cycle to preserve its colour and texture. Hang dry in shade — never direct sunlight. Your favourite lawn suit will last years with the right care. 💚</div>
+      <div class="caption-hashtags">#FashionTips #LawnSuit #CareGuide</div>
+    </div>
+    <div class="caption-card promo">
+      <div class="caption-day">Day 6</div>
+      <div class="caption-type">🛍️ Promotional</div>
+      <div class="caption-text">This week only: free dupatta with every kurta purchase over Rs 2,500. Use code GULL10 at checkout. Offer ends Sunday. Don't miss it! 🎁</div>
+      <div class="caption-hashtags">#FashionSale #PakistaniFashion #LimitedOffer</div>
+    </div>
+    <div class="caption-card motiv">
+      <div class="caption-day">Day 7</div>
+      <div class="caption-type">🌸 Motivational</div>
+      <div class="caption-text">To every woman who has ever felt like she had to choose between modesty and style — you don't. You never did. Wear what makes you feel powerful. 🌸</div>
+      <div class="caption-hashtags">#ModestFashion #WomenOfPakistan #SelfExpression</div>
+    </div>
+  </div>
+  <div style="margin-top:3rem;padding:2rem;background:var(--card);border-radius:16px;border:1px solid rgba(108,43,217,.2);text-align:center;">
+    <p style="color:var(--grey);font-size:.9rem;margin-bottom:1.5rem;">Want a 30-day content pack like this, customised for YOUR business?</p>
+    <button class="btn-primary" onclick="window.open('https://beacons.ai/gullpayroz','_blank')">Order Now — Starting $15</button>
+  </div>
+</div>
+</div>
+
+<!-- REEL IDEAS PANEL -->
+<div id="reels" class="panel">
+<div class="section">
+  <div class="section-eyebrow">Short-form video strategy</div>
+  <h2 class="section-title" style="margin-bottom:.5rem;">AI-generated Reel ideas for lead generation</h2>
+  <p class="section-sub">Each Reel below is a strategic lead-gen asset — not just content for content's sake. Every one ends with a DM trigger that maps to a service.</p>
+  <div class="divider"></div>
+  <div class="reel-grid">
+    <div class="reel-card">
+      <div class="reel-thumb" style="background:linear-gradient(180deg,#1a0a2e,#6C2BD9);">
+        <div class="reel-play">▶</div>
+        <div class="reel-duration">45–60 sec</div>
+      </div>
+      <div class="reel-meta">
+        <div class="reel-type">Reel #1 · Demo</div>
+        <div class="reel-title">Content Pack Speed Build</div>
+        <div class="reel-desc">Screen record yourself building a 7-day content pack using ChatGPT + Canva. Show the before (blank doc) and after (full pack). End with DM "PACK".</div>
+      </div>
+    </div>
+    <div class="reel-card">
+      <div class="reel-thumb" style="background:linear-gradient(180deg,#0a1a2e,#2B6BFF);">
+        <div class="reel-play">▶</div>
+        <div class="reel-duration">30–45 sec</div>
+      </div>
+      <div class="reel-meta">
+        <div class="reel-type">Reel #2 · Demo</div>
+        <div class="reel-title">Chatbot Live Demo</div>
+        <div class="reel-desc">Screen record your Bella's Bistro bot answering 4–5 questions. Add text overlay labels. End with DM "BOT" to get one for your business.</div>
+      </div>
+    </div>
+    <div class="reel-card">
+      <div class="reel-thumb" style="background:linear-gradient(180deg,#1a0a1a,#FF3CAC);">
+        <div class="reel-play">▶</div>
+        <div class="reel-duration">20–30 sec</div>
+      </div>
+      <div class="reel-meta">
+        <div class="reel-type">Reel #3 · Value Tip</div>
+        <div class="reel-title">1 AI Prompt That Saves Hours</div>
+        <div class="reel-desc">Share the ChatGPT prompt I use to generate 30 captions in 2 minutes. Hook: "Stop writing Instagram captions from scratch." Soft CTA at end.</div>
+      </div>
+    </div>
+    <div class="reel-card">
+      <div class="reel-thumb" style="background:linear-gradient(180deg,#0a1a1a,#2ABFBF);">
+        <div class="reel-play">▶</div>
+        <div class="reel-duration">30–45 sec</div>
+      </div>
+      <div class="reel-meta">
+        <div class="reel-type">Reel #4 · Behind the Scenes</div>
+        <div class="reel-title">A Day in My Workflow</div>
+        <div class="reel-desc">Show your tools: Claude, ChatGPT, Canva, Chatbase tabs open. No face needed — just screen + voiceover or text overlays. Builds trust.</div>
+      </div>
+    </div>
+    <div class="reel-card">
+      <div class="reel-thumb" style="background:linear-gradient(180deg,#1a1a0a,#F5C842);">
+        <div class="reel-play">▶</div>
+        <div class="reel-duration">15–20 sec</div>
+      </div>
+      <div class="reel-meta">
+        <div class="reel-type">Reel #5 · Social Proof</div>
+        <div class="reel-title">Before & After Caption Rewrite</div>
+        <div class="reel-desc">Show a generic caption on the left → AI-enhanced version on the right. Let the result speak. Text overlay: "I do this for $15."</div>
+      </div>
+    </div>
+    <div class="reel-card">
+      <div class="reel-thumb" style="background:linear-gradient(180deg,#0a0a1a,#6C2BD9,#FF3CAC);">
+        <div class="reel-play">▶</div>
+        <div class="reel-duration">45–60 sec</div>
+      </div>
+      <div class="reel-meta">
+        <div class="reel-type">Reel #6 · Lead Gen HTML</div>
+        <div class="reel-title">Screen Record This Portfolio</div>
+        <div class="reel-desc">Record a 60-sec walkthrough of this HTML file — open each tab, show the services, chatbot demo, content samples. Share the link in bio. Zero effort, maximum impact.</div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:2rem;padding:1.5rem;background:rgba(42,191,191,.05);border:1px solid rgba(42,191,191,.15);border-radius:12px;">
+    <p style="font-size:.85rem;color:rgba(255,255,255,.7);line-height:1.7;"><strong style="color:var(--teal);">AI tool for Reel creation:</strong> Use <strong>Captions.ai</strong> — upload your screen recording, it auto-adds captions, zoom effects, and text labels in one pass. Free tier available. Fastest path from raw recording to published Reel.</p>
+  </div>
+</div>
+</div>
+
+<!-- CTA SECTION (shown on all panels) -->
+<div class="cta-section">
+  <h2>Ready to work<br><span style="background:linear-gradient(135deg,var(--purple),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">together?</span></h2>
+  <p>Find me on Fiverr, DM me on Instagram, or tap the link below. Fast replies, fast delivery, revisions until you're happy.</p>
+  <div class="cta-btns">
+    <a href="https://beacons.ai/gullpayroz" target="_blank"><button class="btn-primary">beacons.ai/gullpayroz →</button></a>
+  </div>
+  <div class="dm-keywords">
+    <div class="dm-kw">DM <span>"PACK"</span> for content</div>
+    <div class="dm-kw">DM <span>"BOT"</span> for chatbot</div>
+    <div class="dm-kw">DM <span>"DECK"</span> for presentation</div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Gull · @gullpayroz · <a href="https://beacons.ai/gullpayroz" target="_blank">beacons.ai/gullpayroz</a> · Payments via Wise & Payoneer</p>
+</footer>
+
+<script>
+function showPanel(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
